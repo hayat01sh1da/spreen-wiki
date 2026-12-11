@@ -52,7 +52,7 @@ All classes accept `base_path`, `group_by`, `language`, `home_overflow` plus the
 ### 4-1. Environment
 
 - Python 3.14.11
-- pip 26.3
+- pip 26.3.1
 
 ```command
 $ pip install -r requirements.txt
