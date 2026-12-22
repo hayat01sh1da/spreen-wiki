@@ -13,7 +13,7 @@ pathspec==1.1.1
 pluggy==1.7.0
 pycodestyle==2.15.0
 pyflakes==4.1.0
-Pygments==2.21.0
+Pygments==2.21.1
 pytest==9.2.0
 PyYAML==6.0.5
 types-PyYAML==6.0.12.20261220
