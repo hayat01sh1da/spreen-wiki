@@ -1,4 +1,4 @@
-# This workflow bumps the Ruby runtime every day to the latest patch release of the pinned minor series
+# This workflow bumps the Ruby runtime every day to the latest stable release, new minor series included,
 # that ruby/setup-ruby@v1 can install, and opens a pull request when a newer release is
 # available. The version files and every documented copy of the version move
 # together (see .github/scripts/runtime_update.sh).
