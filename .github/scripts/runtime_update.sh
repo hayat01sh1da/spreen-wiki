@@ -10,10 +10,15 @@
 #     body-path  where to write the pull request description
 #                (only written when the version moves)
 #
-# Finds the newest release the CI setup action can install, staying inside the
-# pinned series so the bump never crosses a line that needs code changes:
+# Finds the newest release the CI setup action can install. Ruby follows every
+# stable release, so the yearly one (4.0 -> 4.1) is proposed as well; Python and
+# Node.js stay inside the pinned series:
 #
-#     ruby    latest X.Y.* listed by ruby/setup-ruby@v1 (ruby-builder-versions.json)
+#     ruby    latest stable X.Y.Z listed by ruby/setup-ruby@v1
+#             (ruby-builder-versions.json; previews and release candidates are
+#             skipped). Where a tracked Dockerfile builds on the official ruby
+#             image, the release also has to be on Docker Hub, which publishes
+#             it some days later.
 #     python  latest stable X.Y.* in the actions/python-versions manifest used by
 #             actions/setup-python
 #     node    latest vX.* on nodejs.org/dist (actions/setup-node downloads from there)
@@ -78,12 +83,13 @@ v_prefix=''
 old=${current#v}
 IFS=. read -r major minor _ <<<"$old"
 
-# All releases of the pinned series that the CI setup action can install.
-series_versions() {
+# All releases the CI setup action can install: every stable one for Ruby, those
+# of the pinned series for Python and Node.js.
+installable_versions() {
   case $runtime in
     ruby)
       curl -fsS --max-time 30 https://raw.githubusercontent.com/ruby/setup-ruby/v1/ruby-builder-versions.json |
-        jq -r '.ruby[]' | grep -E "^${major}\.${minor}\.[0-9]+$"
+        jq -r '.ruby[]' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$'
       ;;
     python)
       curl -fsS --max-time 30 https://raw.githubusercontent.com/actions/python-versions/main/versions-manifest.json |
@@ -96,7 +102,32 @@ series_versions() {
   esac
 }
 
-new=$( { echo "$old"; series_versions || true; } | sort -V | tail -n 1)
+# Whether the official image has the tags the Dockerfiles build on (`ruby:X.Y.Z`
+# in development, `ruby:X.Y.Z-slim` in production). A failed lookup counts as
+# unpublished: the next daily run tries again.
+ruby_image_published() {
+  local tag
+  for tag in "$1" "$1-slim"; do
+    curl -fsS --max-time 30 -o /dev/null "https://hub.docker.com/v2/repositories/library/ruby/tags/${tag}" || return 1
+  done
+}
+
+needs_ruby_image=false
+if [[ $runtime == ruby ]] && git grep -qE '\bruby:|\bRUBY_VERSION=' -- '*Dockerfile*'; then
+  needs_ruby_image=true
+fi
+
+# The newest installable release, or the pinned one when nothing newer qualifies.
+new=$old
+while IFS= read -r version; do
+  [[ $version != "$old" ]] || break
+  if [[ $needs_ruby_image == true ]] && ! ruby_image_published "$version"; then
+    echo "::notice::Skipped Ruby ${version}: ruby:${version} and ruby:${version}-slim are not both available on Docker Hub yet."
+    continue
+  fi
+  new=$version
+  break
+done < <({ echo "$old"; installable_versions || true; } | sort -Vru)
 
 if [[ $new == "$old" ]]; then
   changed=false
@@ -110,7 +141,7 @@ fi
 } >>"${GITHUB_OUTPUT:-/dev/null}"
 
 if [[ $changed == false ]]; then
-  echo "$name ${v_prefix}${old} is already the latest release of its series."
+  echo "No newer $name release to bump ${v_prefix}${old} to."
   exit 0
 fi
 
@@ -179,24 +210,36 @@ github_api() {
 
 case $runtime in
   ruby)
-    series='minor series'
+    newest='newest stable release'
+    taken_in=''
     setup_action=ruby/setup-ruby
     managers='rbenv, asdf or mise'
     notes="https://github.com/ruby/ruby/releases/tag/v$( ((major >= 4)) && echo "$new" || echo "${new//./_}")"
     ;;
   python)
-    series='minor series'
+    newest='newest release of the current minor series'
+    taken_in=' of the minor series'
+    series_note='Crossing into a new minor series is intentionally left to a manual pull request, because it can require code changes.'
     setup_action=actions/setup-python
     managers='pyenv, asdf or mise'
     notes="https://docs.python.org/release/${new}/whatsnew/changelog.html"
     ;;
   node)
-    series='major line'
+    newest='newest release of the current major line'
+    taken_in=' of the major line'
+    series_note='Crossing into a new major line is intentionally left to a manual pull request, because it can require code changes.'
     setup_action=actions/setup-node
     managers='nodenv, fnm or mise'
     notes="https://nodejs.org/en/blog/release/v${new}"
     ;;
 esac
+if [[ $runtime == ruby ]]; then
+  if [[ ${new%.*} == "${old%.*}" ]]; then
+    series_note="The bump stays inside the ${old%.*} series."
+  else
+    series_note="The bump crosses from the ${old%.*} series into ${new%.*}, which can require code changes or newer gems; RuboCop's \`TargetRubyVersion\` and the gemspec's \`required_ruby_version\` are left as they are."
+  fi
+fi
 shown_old="${v_prefix}${old}"
 shown_new="${v_prefix}${new}"
 
@@ -397,7 +440,7 @@ breakdown=${breakdown%, }
 
 # Every release the bump takes in: old < version <= new, oldest first.
 mapfile -t releases < <(
-  { series_versions || true; printf '%s\n' "$old" "$new"; } | sort -V -u |
+  { installable_versions || true; printf '%s\n' "$old" "$new"; } | sort -V -u |
     awk -v old="$old" -v new="$new" '$0 == old { after = 1; next } after { print } $0 == new { exit }'
 )
 [[ ${#releases[@]} -gt 0 ]] || releases=("$new")
@@ -495,6 +538,8 @@ case $runtime in
       fixes=$(grep -c . <<<"$entries" || true)
       if grep -q 'CVE-' <<<"$body"; then
         kind="**Security release** ($(grep -oE 'CVE-[0-9]+-[0-9]+' <<<"$body" | sort -u | paste -sd ' ' | sed 's/ /, /g'))"
+      elif [[ $version == *.0 ]]; then
+        kind="**First release of the ${version%.*} series**"
       else
         kind='Bug-fix release'
       fi
@@ -611,7 +656,7 @@ release_plural=s
 ## 1. Overview
 
 This pull request was created automatically by the ${label} - Daily Runtime Update workflow.  
-It bumps ${name} from ${shown_old} to ${shown_new}, the newest release of the current ${series} that the CI setup action can install.  
+It bumps ${name} from ${shown_old} to ${shown_new}, the ${newest} that the CI setup action can install.  
 
 Every pinned version file and every documented copy of the version (Dockerfiles, Gemfile.lock \`RUBY VERSION\`, action inputs, README Environment sections, SECURITY.md support tables, sample test output) is moved together; CHANGELOG.md history is left untouched.  
 
@@ -632,7 +677,7 @@ ${fan_out}\`\`\`
 
 ### 2-2. ${name} ${shown_old} → ${shown_new}
 
-The bump takes in ${release_count} release${release_plural} of the ${series}.  
+The bump takes in ${release_count} release${release_plural}${taken_in}.  
 
 FANOUT
   case $runtime in
@@ -684,7 +729,7 @@ COMPONENTS
 ## 3. Summary
 
 ${name} is bumped from ${shown_old} to ${shown_new} across ${count} file${plural} (${breakdown}), taking in ${release_count} release${release_plural}.  
-Crossing into a new ${series} is intentionally left to a manual pull request, because it can require code changes.  
+${series_note}  
 Please review the release notes and make sure that all CI workflows pass before merging this pull request.  
 
 ## 4. References
