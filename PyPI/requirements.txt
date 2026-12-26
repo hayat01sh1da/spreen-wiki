@@ -1,8 +1,8 @@
 autoflake8==0.4.1
-autopep8==2.3.2
+autopep8==2.4.0
 flake8==7.5.0
 invoke==3.0.3
 mypy==2.5.0
 pytest==9.2.0
 PyYAML==6.0.5
-types-PyYAML==6.0.12.20261223
+types-PyYAML==6.0.12.20261226
