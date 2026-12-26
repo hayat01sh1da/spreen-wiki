@@ -1,4 +1,4 @@
-# This workflow bumps the Python runtime every day to the latest stable patch release of the pinned minor series
+# This workflow bumps the Python runtime every day to the latest stable release, new series included,
 # that actions/setup-python can install, and opens a pull request when a newer release is
 # available. The version files and every documented copy of the version move
 # together (see .github/scripts/runtime_update.sh).
