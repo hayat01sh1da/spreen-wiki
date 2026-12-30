@@ -83,7 +83,7 @@ jobs:
         uses: peter-evans/create-pull-request@v8
         with:
           sign-commits: true
-          branch: hayat01sh1da/daily/pypi/update-pypi-library-dependencies
+          branch: ${{ github.repository_owner }}/daily/pypi/update-pypi-library-dependencies
           delete-branch: true
           add-paths: |
             PyPI/requirements.txt
@@ -93,5 +93,5 @@ jobs:
           commit-message: "[Daily][PyPI] Update PyPI library dependencies at ${{ env.TIMESTAMP }}"
           title: "[Daily][PyPI] Update PyPI Library Dependencies"
           body-path: ${{ runner.temp }}/pr_body.md
-          reviewers: hayat01sh1da
-          assignees: hayat01sh1da
+          reviewers: ${{ github.repository_owner }}
+          assignees: ${{ github.repository_owner }}

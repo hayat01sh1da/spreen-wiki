@@ -102,7 +102,7 @@ jobs:
         uses: peter-evans/create-pull-request@v8
         with:
           sign-commits: true
-          branch: hayat01sh1da/daily/rubygem/update-rubygems-dependencies
+          branch: ${{ github.repository_owner }}/daily/rubygem/update-rubygems-dependencies
           delete-branch: true
           add-paths: |
             RubyGem/Gemfile
@@ -112,5 +112,5 @@ jobs:
           commit-message: "[Daily][RubyGem] Update RubyGems dependencies at ${{ env.TIMESTAMP }}"
           title: "[Daily][RubyGem] Update RubyGems Dependencies"
           body-path: ${{ runner.temp }}/pr_body.md
-          reviewers: hayat01sh1da
-          assignees: hayat01sh1da
+          reviewers: ${{ github.repository_owner }}
+          assignees: ${{ github.repository_owner }}
