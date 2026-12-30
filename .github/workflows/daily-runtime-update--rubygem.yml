@@ -32,10 +32,10 @@ jobs:
         uses: peter-evans/create-pull-request@v8
         with:
           sign-commits: true
-          branch: hayat01sh1da/daily/rubygem/update-ruby-version
+          branch: ${{ github.repository_owner }}/daily/rubygem/update-ruby-version
           delete-branch: true
           commit-message: "[Daily][RubyGem] Bump Ruby from ${{ steps.bump.outputs.old }} to ${{ steps.bump.outputs.new }}"
           title: "[Daily][RubyGem] Bump Ruby from ${{ steps.bump.outputs.old }} to ${{ steps.bump.outputs.new }}"
           body-path: ${{ runner.temp }}/pr_body.md
-          reviewers: hayat01sh1da
-          assignees: hayat01sh1da
+          reviewers: ${{ github.repository_owner }}
+          assignees: ${{ github.repository_owner }}
