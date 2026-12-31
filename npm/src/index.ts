@@ -9,4 +9,5 @@ export type { ApplicationOptions } from './application.ts';
 export { Configuration } from './configuration.ts';
 export type { ConfigurationOptions } from './configuration.ts';
 export { SpreenWikiError } from './error.ts';
+export { Home } from './home.ts';
 export { VERSION } from './version.ts';
