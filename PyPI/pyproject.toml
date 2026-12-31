@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "spreen-wiki"
-version = "0.2.3"
+version = "1.0.0"
 description = "Organise GitHub wiki Home and _Sidebar pages by owner or category."
 readme = "README.md"
 license = "MIT"
@@ -14,7 +14,7 @@ requires-python = ">=3.10"
 dependencies = ["PyYAML>=6.0"]
 keywords = ["github", "wiki", "documentation", "sidebar"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
     "Intended Audience :: Developers",
     "Operating System :: OS Independent",
