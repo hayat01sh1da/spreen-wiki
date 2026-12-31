@@ -1,0 +1,56 @@
+{
+  "name": "spreen-wiki",
+  "version": "0.0.0",
+  "description": "Spreen your GitHub wiki: organise Home and _Sidebar pages by owner or category.",
+  "keywords": [
+    "cli",
+    "documentation",
+    "github",
+    "sidebar",
+    "wiki"
+  ],
+  "homepage": "https://github.com/hayat01sh1da/spreen-wiki#readme",
+  "bugs": "https://github.com/hayat01sh1da/spreen-wiki/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hayat01sh1da/spreen-wiki.git",
+    "directory": "npm"
+  },
+  "license": "MIT",
+  "author": "hayat01sh1da",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "wiki-organise": "exe/wiki-organise.js"
+  },
+  "files": [
+    "dist",
+    "exe"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json && cp -R src/templates dist/",
+    "lint": "eslint .",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc",
+    "prepack": "rm -rf dist && pnpm run build"
+  },
+  "packageManager": "pnpm@12.31.0+sha512.90cdfee8c65ef9820815252693b0ca14d16bb15283fb5729d82b37dc33c46f69a0dc2539c0cca8a7f737a5a1e20a351d630611ce0809504f824daa7e36f4b9d0",
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0"
+  }
+}
