@@ -4,4 +4,7 @@
  * first line of each page, and exports reports of the pages whose owner
  * or category is unknown.
  */
+export { Configuration } from './configuration.ts';
+export type { ConfigurationOptions } from './configuration.ts';
+export { SpreenWikiError } from './error.ts';
 export { VERSION } from './version.ts';
