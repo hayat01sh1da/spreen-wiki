@@ -12,4 +12,5 @@ export { SpreenWikiError } from './error.ts';
 export { Home } from './home.ts';
 export { Sidebar } from './sidebar.ts';
 export { UnknownWikiCountListExporter } from './unknown-wiki-count-list-exporter.ts';
+export { UnknownWikiListExporterForLLM } from './unknown-wiki-list-exporter-for-llm.ts';
 export { VERSION } from './version.ts';
