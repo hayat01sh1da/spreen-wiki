@@ -26,39 +26,21 @@ jobs:
     outputs:
       uncategorised_wiki_count: ${{ steps.format.outputs.uncategorised_wiki_count }}
     steps:
-      # The main repository must live at the workspace root so that the local
-      # .github/actions/* resolve and ruby/setup-ruby finds .ruby-version.
-      - name: Checkout the Main Repository
-        uses: actions/checkout@v7
-      - name: Checkout the Wiki Repository
-        uses: actions/checkout@v7
+      - name: Export Wiki Count by Namespace
+        uses: hayat01sh1da/github-wiki-organiser-action@v0.1.2
         with:
-          repository: "${{ github.repository }}.wiki"
-          ref: master
-          path: .wiki
-      # The Ruby entry points resolve the wiki as base_path '../..', i.e. they
-      # expect to run from <wiki>/spreen-wiki/RubyGem (the wiki tracks
-      # the main repository as a submodule there). The submodule's SSH URL
-      # cannot be cloned with GITHUB_TOKEN, so copy the checkout into that path.
-      - name: Nest the Main Repository in the Wiki
-        run: rsync -a --exclude .git --exclude /.wiki ./ .wiki/spreen-wiki/
-      - uses: ./.github/actions/setup-ruby
-        with:
-          job-name: count_uncategorised
+          command: count-report
+          group-by: Category
+          language: ${{ github.event.inputs.language || 'English' }}
+          push: 'false'
       - name: Format Uncategorised Wiki Count by Namespace
         id: format
-        working-directory: .wiki
-        env:
-          # The library no longer hardcodes the organisation; the Rake tasks
-          # read it from this variable.
-          ORGANISATION_NAME: ${{ github.repository_owner }}
+        working-directory: spreen-wiki-workspace
         run: |
-          set -xe
-          git pull origin master
-          (cd spreen-wiki/RubyGem && printf 'Category\n%s\n' "${{ github.event.inputs.language || 'English' }}" | rake export_unknown_wiki_count_list_by_namespace)
-          uncategorised_wiki_count=$(ruby -e "puts File.readlines('unknown_wiki_count_list_by_namespace.txt')[0]")
-          echo "uncategorised_wiki_count=$uncategorised_wiki_count" >> $GITHUB_OUTPUT
-          rm unknown_wiki_count_list_by_namespace.txt
+          set -euo pipefail
+          {
+            echo "uncategorised_wiki_count=$(sed -n 1p unknown_wiki_count_list_by_namespace.txt)"
+          } >> "$GITHUB_OUTPUT"
 
   notify-uncategorised:
     needs: count-uncategorised
@@ -83,39 +65,23 @@ jobs:
       unknown_owner_nor_necessity: ${{ steps.format.outputs.unknown_owner_nor_necessity }}
       unowned: ${{ steps.format.outputs.unowned }}
     steps:
-      # See count-uncategorised for why the main repository is checked out at
-      # the workspace root and copied into the wiki's submodule path.
-      - name: Checkout the Main Repository
-        uses: actions/checkout@v7
-      - name: Checkout the Wiki Repository
-        uses: actions/checkout@v7
+      - name: Export Wiki Count by Namespace
+        uses: hayat01sh1da/github-wiki-organiser-action@v0.1.2
         with:
-          repository: "${{ github.repository }}.wiki"
-          ref: master
-          path: .wiki
-      - name: Nest the Main Repository in the Wiki
-        run: rsync -a --exclude .git --exclude /.wiki ./ .wiki/spreen-wiki/
-      - uses: ./.github/actions/setup-ruby
-        with:
-          job-name: count_unowned
+          command: count-report
+          group-by: Owner
+          language: ${{ github.event.inputs.language || 'English' }}
+          push: 'false'
       - name: Format Unknown Wiki Count by Namespace
         id: format
-        working-directory: .wiki
-        env:
-          # The library no longer hardcodes the organisation; the Rake tasks
-          # read it from this variable.
-          ORGANISATION_NAME: ${{ github.repository_owner }}
+        working-directory: spreen-wiki-workspace
         run: |
-          set -xe
-          git pull origin master
-          (cd spreen-wiki/RubyGem && printf 'Owner\n%s\n' "${{ github.event.inputs.language || 'English' }}" | rake export_unknown_wiki_count_list_by_namespace)
-          unknown_but_necessary=$(ruby -e "puts File.readlines('unknown_wiki_count_list_by_namespace.txt')[0]")
-          unknown_owner_nor_necessity=$(ruby -e "puts File.readlines('unknown_wiki_count_list_by_namespace.txt')[1]")
-          unowned=$(ruby -e "puts File.readlines('unknown_wiki_count_list_by_namespace.txt')[2]")
-          echo "unknown_but_necessary=$unknown_but_necessary" >> $GITHUB_OUTPUT
-          echo "unknown_owner_nor_necessity=$unknown_owner_nor_necessity" >> $GITHUB_OUTPUT
-          echo "unowned=$unowned" >> $GITHUB_OUTPUT
-          rm unknown_wiki_count_list_by_namespace.txt
+          set -euo pipefail
+          {
+            echo "unknown_but_necessary=$(sed -n 2p unknown_wiki_count_list_by_namespace.txt)"
+            echo "unknown_owner_nor_necessity=$(sed -n 1p unknown_wiki_count_list_by_namespace.txt)"
+            echo "unowned=$(sed -n 3p unknown_wiki_count_list_by_namespace.txt)"
+          } >> "$GITHUB_OUTPUT"
 
   notify-unowned:
     needs: count-unowned

@@ -57,17 +57,7 @@ All classes accept `base_path:`, `group_by:`, `language:`, `home_overflow:` plus
 $ bundle install
 ```
 
-### 4-2. Interactive Rake Tasks (this repository's own automation)
-
-The wiki cron workflows drive these stdin-prompted tasks; they pin this repository's settings and read `ORGANISATION_NAME` from the environment.
-
-```command
-$ rake update_wiki_list_on_home_and_sidebar
-$ rake export_unknown_wiki_count_list_by_namespace
-$ rake export_unknown_wiki_list_for_llm
-```
-
-### 4-3. Unit Tests
+### 4-2. Unit Tests
 
 ```command
 $ bundle exec rake
@@ -82,7 +72,7 @@ Finished in 9.889896s, 17.0881 runs/s, 32.7607 assertions/s.
 174 runs, 323 assertions, 0 failures, 0 errors, 0 skips
 ```
 
-### 4-4. Static Code Analysis
+### 4-3. Static Code Analysis
 
 ```command
 $ bundle exec rubocop
@@ -92,7 +82,7 @@ Inspecting 21 files
 20 files inspected, no offenses detected
 ```
 
-### 4-5. Type Checks
+### 4-4. Type Checks
 
 ```command
 $ bundle exec rbs-inline --output sig/generated/ lib test
@@ -105,7 +95,7 @@ $ bundle exec steep check
 No type error detected. 🫖
 ```
 
-### 4-6. Build & Release
+### 4-5. Build & Release
 
 ```command
 $ gem build spreen-wiki.gemspec
