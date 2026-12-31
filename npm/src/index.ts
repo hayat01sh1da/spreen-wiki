@@ -10,4 +10,5 @@ export { Configuration } from './configuration.ts';
 export type { ConfigurationOptions } from './configuration.ts';
 export { SpreenWikiError } from './error.ts';
 export { Home } from './home.ts';
+export { Sidebar } from './sidebar.ts';
 export { VERSION } from './version.ts';
