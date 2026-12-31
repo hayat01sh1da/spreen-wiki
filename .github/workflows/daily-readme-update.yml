@@ -1,0 +1,30 @@
+# This workflow compares the READMEs with the repository every day and opens a
+# pull request when a version, a package file name or a badge in them is out of
+# date, or when a README is missing. What people wrote stays as it is
+# (see https://github.com/hayat01sh1da/readme-update-action).
+
+name: Daily README Update
+
+on:
+  schedule:
+    # 0:00 JST every day
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update_readme:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hayat01sh1da/readme-update-action@v0.1.0
+        with:
+          pull-request: 'true'
+          branch: ${{ github.repository_owner }}/daily/update-readme
+          title-prefix: "[Daily] "
+          reviewers: ${{ github.repository_owner }}
+          assignees: ${{ github.repository_owner }}
