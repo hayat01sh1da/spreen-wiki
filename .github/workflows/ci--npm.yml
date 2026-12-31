@@ -1,0 +1,65 @@
+name: CI - npm
+
+on:
+  push:
+    branches:
+      - master
+    paths: &paths
+      - .github/actions/setup-nodejs/action.yml
+      - .github/workflows/ci--npm.yml
+      - .node-version
+      - npm/**
+      - '!npm/README.md'
+  pull_request:
+    paths: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (Node.js ${{ matrix.node-version }})
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ['22', '24', '26']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-nodejs
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Test
+        working-directory: ./npm
+        run: pnpm test
+  eslint:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-nodejs
+      - name: ESLint
+        working-directory: ./npm
+        run: pnpm lint
+  typescript:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-nodejs
+      - name: Type Checks
+        working-directory: ./npm
+        run: pnpm typecheck
+  package:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-nodejs
+      - name: Pack, install and run the package
+        working-directory: ./npm
+        run: |
+          pnpm pack --pack-destination "$RUNNER_TEMP"
+          npm install --global "$RUNNER_TEMP"/*.tgz
+          for command in wiki-organise; do "$command" --version; done
