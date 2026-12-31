@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).  
 One repository hosts three packages, so releases are tagged per ecosystem (`ruby-vX.Y.Z` for the RubyGems gem, `python-vX.Y.Z` for the PyPI library, `npm-vX.Y.Z` for the npm package).
 
+## 1.0.0 (RubyGem and PyPI) - 2026-12-31
+
+The first stable release of the RubyGems gem and the PyPI library, next to the npm package 1.0.0. Their code is the same as in 0.3.2 (RubyGem) and 0.2.3 (PyPI).
+
+### 1. Changed
+
+- The commands, their options and the public API are stable: a breaking change comes with a new major version only.
+- PyPI lists the library as `Production/Stable` instead of `Beta`.
+
 ## 1.0.0 (npm) - 2026-12-31
 
 The first release of the npm package. The RubyGems gem and the PyPI library are unchanged.

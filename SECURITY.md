@@ -2,8 +2,8 @@
 
 | Surface                                                            | Supported                                                              |
 |--------------------------------------------------------------------|------------------------------------------------------------------------|
-| [`spreen-wiki` on RubyGems](https://rubygems.org/gems/spreen-wiki) | Latest release only (currently 0.1.x); older versions are not patched. |
-| [`spreen-wiki` on PyPI](https://pypi.org/project/spreen-wiki/)     | Latest release only (currently 0.1.x); older versions are not patched. |
+| [`spreen-wiki` on RubyGems](https://rubygems.org/gems/spreen-wiki) | Latest release only (currently 1.0.x); older versions are not patched. |
+| [`spreen-wiki` on PyPI](https://pypi.org/project/spreen-wiki/)     | Latest release only (currently 1.0.x); older versions are not patched. |
 | [`spreen-wiki` on npm](https://www.npmjs.com/package/spreen-wiki)  | Latest release only (currently 1.0.x); older versions are not patched. |
 | Repository automation (`.github/workflows`, wiki cron jobs)        | Latest content on `master` only.                                       |
 | Historical wiki exports / generated artifacts                      | Snapshots; not retroactively secured.                                  |
@@ -30,7 +30,7 @@
 
 ## Backward Compatibility
 
-- Both packages follow Semantic Versioning from `0.1.0`; while on 0.x, breaking changes may occur between minor versions and are always called out in `CHANGELOG.md` and the GitHub Release notes (e.g. the `Spreen::Wiki` → `SpreenWiki` namespace rename after v0.1.0).
+- All three packages follow Semantic Versioning: since 1.0.0, breaking changes come with a new major version only. They are always called out in `CHANGELOG.md` and the GitHub Release notes (e.g. the `Spreen::Wiki` → `SpreenWiki` namespace rename after v0.1.0).
 - CLI helpers and workflows are expected to remain compatible across Ruby 4.0.x and Python 3.14.x. When a workflow contract changes (e.g., new env vars), the corresponding README section and workflow dispatch docs will call it out.
 - Archived wiki exports remain untouched; we do not backport automation fixes to historical snapshots.
 
