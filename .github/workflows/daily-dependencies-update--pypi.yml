@@ -1,5 +1,6 @@
-# This workflow updates pip library dependencies every day and opens a pull
-# request when any dependency changes are detected.
+# This workflow updates pip library dependencies every day and opens a pull request
+# when any dependency changes are detected
+# (see https://github.com/hayat01sh1da/runtime-and-dependency-bump-action).
 
 name: Daily Dependencies Update - PyPI
 
@@ -19,79 +20,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup-python
-      - name: Update PyPI Library Dependencies
-        working-directory: ./PyPI
-        run: |
-          pip install --upgrade pip
-          sed -E 's/==.*//' requirements.txt | xargs pip install --upgrade
-          pip freeze > requirements.lock
-          pip --version | awk '{print "pip==" $2}' >> requirements.lock
-      - name: Mirror Updated Versions to requirements.txt
-        working-directory: ./PyPI
-        run: |
-          python - <<'PY'
-          import re
-          from importlib.metadata import version
-          with open('requirements.txt') as f:
-              lines = f.read().splitlines()
-          with open('requirements.txt', 'w') as f:
-              for line in lines:
-                  m = re.match(r'([A-Za-z0-9._-]+)==\S+$', line.strip())
-                  f.write(f'{m.group(1)}=={version(m.group(1))}\n' if m else line + '\n')
-          PY
-      - name: Generate Pull Request Description
-        env:
-          BODY_PATH: ${{ runner.temp }}/pr_body.md
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          {
-            cat <<'OVERVIEW'
-          ## 1. Overview
-
-          This pull request was created automatically by the Daily Dependencies Update - PyPI workflow.
-          It upgrades pip itself, upgrades every library listed in requirements.txt to the latest available versions, regenerates requirements.lock (which also records the pip version), mirrors the updated versions to requirements.txt, and mirrors the new pip and library versions to the Environment section of every README.md that documents them:
-
-          ~~~console
-          pip install --upgrade pip
-          sed -E 's/==.*//' requirements.txt | xargs pip install --upgrade
-          pip freeze > requirements.lock
-          pip --version | awk '{print "pip==" $2}' >> requirements.lock
-          ~~~
-
-          ## 2. Key Changes & Differences
-          OVERVIEW
-            echo
-            bash .github/scripts/dependency_report.sh pip PyPI/requirements.lock PyPI/requirements.txt Libraries
-            cat <<SUMMARY
-
-          ## 3. Summary
-
-          All pip library dependencies in PyPI/requirements.txt and PyPI/requirements.lock are now up to date.
-          Please make sure that all CI workflows pass before merging this pull request.
-
-          ## 4. References
-
-          - [Daily Dependencies Update - PyPI workflow run](https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)
-          - [pip install documentation](https://pip.pypa.io/en/stable/cli/pip_install/)
-          - [PyPI](https://pypi.org/)
-          SUMMARY
-          } > "$BODY_PATH"
-      - name: Compute Timestamp
-        run: echo "TIMESTAMP=$(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M:%S JST')" >> "$GITHUB_ENV"
-      - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v8
+      - uses: hayat01sh1da/runtime-and-dependency-bump-action@v0.1.0
         with:
-          sign-commits: true
+          language: python
+          command: packages
+          directory: PyPI
+          label: PyPI
+          pull-request: 'true'
           branch: ${{ github.repository_owner }}/daily/pypi/update-pypi-library-dependencies
-          delete-branch: true
-          add-paths: |
-            PyPI/requirements.txt
-            PyPI/requirements.lock
-            README.md
-            PyPI/README.md
-          commit-message: "[Daily][PyPI] Update PyPI library dependencies at ${{ env.TIMESTAMP }}"
-          title: "[Daily][PyPI] Update PyPI Library Dependencies"
-          body-path: ${{ runner.temp }}/pr_body.md
+          title-prefix: "[Daily][PyPI] "
           reviewers: ${{ github.repository_owner }}
           assignees: ${{ github.repository_owner }}
