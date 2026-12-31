@@ -5,7 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).  
 One repository hosts two packages, so releases are tagged per ecosystem (`ruby-vX.Y.Z` for the RubyGems gem, `python-vX.Y.Z` for the PyPI library).
 
-## Unreleased
+## 0.3.2 (RubyGem) / 0.2.3 (PyPI) - 2026-12-31
+
+Both ecosystems ship this maintenance release: the gem goes `0.3.1` -> `0.3.2` (tag `ruby-v0.3.2`) and the library `0.2.2` -> `0.2.3` (tag `python-v0.2.3`).
+The `wiki-organise` CLI and the library behaviour are unchanged; the entries below concern this repository.
 
 ### 1. Changed
 
