@@ -27,7 +27,7 @@ jobs:
       uncategorised_wiki_count: ${{ steps.format.outputs.uncategorised_wiki_count }}
     steps:
       - name: Export Wiki Count by Namespace
-        uses: hayat01sh1da/github-wiki-organiser-action@v0.1.2
+        uses: hayat01sh1da/github-wiki-organiser-action@v1
         with:
           command: count-report
           group-by: Category
@@ -66,7 +66,7 @@ jobs:
       unowned: ${{ steps.format.outputs.unowned }}
     steps:
       - name: Export Wiki Count by Namespace
-        uses: hayat01sh1da/github-wiki-organiser-action@v0.1.2
+        uses: hayat01sh1da/github-wiki-organiser-action@v1
         with:
           command: count-report
           group-by: Owner

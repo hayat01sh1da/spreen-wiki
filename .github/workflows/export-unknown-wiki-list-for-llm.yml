@@ -39,7 +39,7 @@ jobs:
         run: echo "message=Commit unknown_wiki_list_for_llm.txt by GitHub Actions[bot] at $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M:%S JST')" >> "$GITHUB_OUTPUT"
       - name: Export Unknown Wiki List for LLM
         id: organise
-        uses: hayat01sh1da/github-wiki-organiser-action@v0.1.2
+        uses: hayat01sh1da/github-wiki-organiser-action@v1
         with:
           command: llm-export
           group-by: ${{ github.event.inputs.group_by || 'Owner' }}

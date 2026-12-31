@@ -50,7 +50,7 @@ jobs:
         run: echo "message=Update Wiki list on Home and Sidebar by GitHub Actions[bot] at $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M:%S JST')" >> "$GITHUB_OUTPUT"
       - name: Update spreen-wiki Wiki
         id: organise
-        uses: hayat01sh1da/github-wiki-organiser-action@v0.1.2
+        uses: hayat01sh1da/github-wiki-organiser-action@v1
         with:
           command: update
           group-by: ${{ github.event.inputs.group_by || 'Owner' }}

@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: hayat01sh1da/runtime-and-dependency-bump-action@v0.1.0
+      - uses: hayat01sh1da/runtime-and-dependency-bump-action@v1
         with:
           language: python
           command: packages
