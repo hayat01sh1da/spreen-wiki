@@ -1,0 +1,33 @@
+# This workflow updates npm package dependencies every day and opens a pull request
+# when any dependency changes are detected
+# (see https://github.com/hayat01sh1da/runtime-and-dependency-bump-action).
+
+name: Daily Dependencies Update - npm
+
+on:
+  schedule:
+    # 0:00 JST every day
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update_npm_package_dependencies:
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hayat01sh1da/runtime-and-dependency-bump-action@v0.2.0
+        with:
+          language: nodejs
+          command: packages
+          directory: npm
+          label: npm
+          pull-request: 'true'
+          branch: ${{ github.repository_owner }}/daily/npm/update-npm-package-dependencies
+          title-prefix: "[Daily][npm] "
+          reviewers: ${{ github.repository_owner }}
+          assignees: ${{ github.repository_owner }}

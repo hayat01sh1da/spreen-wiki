@@ -1,0 +1,34 @@
+# This workflow bumps the Node.js runtime every day to the latest stable release, new series included,
+# that actions/setup-node can install, and opens a pull request when a newer release is
+# available. The version files and every documented copy of the version move
+# together (see https://github.com/hayat01sh1da/runtime-and-dependency-bump-action).
+# Package dependencies are updated separately by Daily Dependencies Update - npm.
+
+name: Daily Runtime Update - npm
+
+on:
+  schedule:
+    # 0:00 JST every day
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update_nodejs_runtime:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hayat01sh1da/runtime-and-dependency-bump-action@v0.2.0
+        with:
+          language: nodejs
+          command: runtime
+          label: npm
+          pull-request: 'true'
+          branch: ${{ github.repository_owner }}/daily/npm/update-nodejs-version
+          title-prefix: "[Daily][npm] "
+          reviewers: ${{ github.repository_owner }}
+          assignees: ${{ github.repository_owner }}
