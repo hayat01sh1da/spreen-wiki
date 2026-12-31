@@ -3,7 +3,17 @@
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).  
-One repository hosts two packages, so releases are tagged per ecosystem (`ruby-vX.Y.Z` for the RubyGems gem, `python-vX.Y.Z` for the PyPI library).
+One repository hosts three packages, so releases are tagged per ecosystem (`ruby-vX.Y.Z` for the RubyGems gem, `python-vX.Y.Z` for the PyPI library, `npm-vX.Y.Z` for the npm package).
+
+## 1.0.0 (npm) - 2026-12-31
+
+The first release of the npm package. The RubyGems gem and the PyPI library are unchanged.
+
+### 1. Added
+
+- The npm package `spreen-wiki` with the same command, `wiki-organise`, options and output as the RubyGems gem and the PyPI library.
+- A library with type definitions, published as ES modules for Node.js 22.18 or later. `yaml` is its only runtime dependency.
+- Release automation: `.github/workflows/release--npm.yml` publishes on `npm-v*` tags through npm trusted publishing, with the OIDC grant isolated in an `npm`-environment publish job.
 
 ## 0.3.2 (RubyGem) / 0.2.3 (PyPI) - 2026-12-31
 
