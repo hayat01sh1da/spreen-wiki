@@ -58,17 +58,7 @@ All classes accept `base_path`, `group_by`, `language`, `home_overflow` plus the
 $ pip install -r requirements.txt
 ```
 
-### 4-2. Interactive Invoke Tasks (this repository's own automation)
-
-These stdin-prompted tasks pin this repository's settings and read `ORGANISATION_NAME` from the environment.
-
-```command
-$ invoke update_wiki_list_on_home_and_sidebar
-$ invoke export_unknown_wiki_count_list_by_namespace
-$ invoke export_unknown_wiki_list_for_llm
-```
-
-### 4-3. Unit Tests
+### 4-2. Unit Tests
 
 ```command
 $ invoke
@@ -88,7 +78,7 @@ test/test_unknown_wiki_list_exporter_for_llm.py ....                     [100%]
 ============================== 46 passed in 3.81s ==============================
 ```
 
-### 4-4. Static Code Analysis
+### 4-3. Static Code Analysis
 
 ```command
 $ flake8 --max-complexity=10 --max-line-length=127 .
@@ -96,14 +86,14 @@ $ autoflake8 --in-place --remove-duplicate-keys --remove-unused-variables --recu
 $ autopep8 --in-place --aggressive --aggressive --recursive .
 ```
 
-### 4-5. Type Checks
+### 4-4. Type Checks
 
 ```command
 $ mypy .
 Success: no issues found in 16 source files
 ```
 
-### 4-6. Build & Release
+### 4-5. Build & Release
 
 ```command
 $ python -m build

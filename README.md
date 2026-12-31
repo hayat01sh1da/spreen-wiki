@@ -129,7 +129,7 @@ When no organisation is configured at all, owner headings are rendered without t
 ## 5. GitHub Actions Reference Implementations
 
 The point of the organiser is automation: this repository runs it on its own wiki with cron workflows you can copy into your repository.  
-They check out the wiki, run the organiser, commit and push when there is a diff, and notify a Slack channel (as a sample, [#github-actions-notifications - hayat01sh1da](https://hayat01sh1da.slack.com/archives/C09BBHZPD5E) is set as the target channel).
+They run the [GitHub Wiki Organiser](https://github.com/hayat01sh1da/github-wiki-organiser-action) action, which checks out the wiki, runs the organiser, and commits and pushes when there is a diff; a further job notifies a Slack channel (as a sample, [#github-actions-notifications - hayat01sh1da](https://hayat01sh1da.slack.com/archives/C09BBHZPD5E) is set as the target channel).
 
 ### 5-1. Update Wiki List on Home And Sidebar
 

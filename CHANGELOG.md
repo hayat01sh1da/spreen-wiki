@@ -13,6 +13,15 @@ One repository hosts two packages, so releases are tagged per ecosystem (`ruby-v
 - The release workflows are now `release--rubygem.yml` and `release--pypi.yml`; the RubyGems and PyPI Trusted Publishers are registered against the new filenames.
 - The `Release - RubyGem` workflow declares the `rubygems` environment, so gem releases are listed under the GitHub deployments like the PyPI ones.
 - The daily workflows run [`runtime-and-dependency-bump-action`](https://github.com/hayat01sh1da/runtime-and-dependency-bump-action) instead of the shell scripts under `.github/scripts/`, which are removed.
+- The wiki workflows run [`github-wiki-organiser-action`](https://github.com/hayat01sh1da/github-wiki-organiser-action) instead of this repository's own sources, so the wiki no longer needs this repository as a submodule.
+
+### 2. Fixed
+
+- The weekly unowned wiki report links "Unknown Owner nor Necessity" and "Unowned but Necessary" to their own sections; the two were swapped.
+
+### 3. Removed
+
+- The interactive Rake and Invoke tasks `update_wiki_list_on_home_and_sidebar`, `export_unknown_wiki_count_list_by_namespace` and `export_unknown_wiki_list_for_llm`, which only worked inside the wiki's submodule. Use `wiki-organise update`, `count-report` and `llm-export` instead.
 
 ## 0.3.1 (RubyGem) / 0.2.2 (PyPI) - 2026-08-06
 
