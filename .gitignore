@@ -14,3 +14,8 @@ RubyGem/*.gem
 RubyGem/.bundle/
 RubyGem/pkg/
 RubyGem/vendor/
+
+# Node.js
+npm/*.tgz
+npm/dist/
+npm/node_modules/

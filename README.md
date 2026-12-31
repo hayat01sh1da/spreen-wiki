@@ -1,3 +1,4 @@
+[![Actions Status: CI - npm](https://github.com/hayat01sh1da/spreen-wiki/workflows/CI%20-%20npm/badge.svg)](https://github.com/hayat01sh1da/spreen-wiki/actions?query=workflow%3A%22CI%20-%20npm%22)
 [![Actions Status: CI - PyPI](https://github.com/hayat01sh1da/spreen-wiki/workflows/CI%20-%20PyPI/badge.svg)](https://github.com/hayat01sh1da/spreen-wiki/actions?query=workflow%3A%22CI%20-%20PyPI%22)
 [![Actions Status: CI - RubyGem](https://github.com/hayat01sh1da/spreen-wiki/workflows/CI%20-%20RubyGem/badge.svg)](https://github.com/hayat01sh1da/spreen-wiki/actions?query=workflow%3A%22CI%20-%20RubyGem%22)
 [![Actions Status: CodeQL](https://github.com/hayat01sh1da/spreen-wiki/workflows/CodeQL/badge.svg)](https://github.com/hayat01sh1da/spreen-wiki/actions?query=workflow%3A%22CodeQL%22)
@@ -16,8 +17,8 @@
 
 Organises a GitHub wiki: generates `Home.md` and `_Sidebar.md` by grouping the pages by the **Owner** or **Category** declared on the first line of each page (English and Japanese labels built in, extensible via a config file), and exports reports of the pages whose owner or category is unknown.
 
-The tool ships twice with identical behaviour: as the RubyGems gem **`spreen-wiki`** and as the PyPI library **`spreen-wiki`**.  
-Both install the same `wiki-organise` command.
+The tool ships three times with identical behaviour: as the RubyGems gem, the PyPI library and the npm package **`spreen-wiki`**.  
+All of them install the same `wiki-organise` command.
 
 ## 1. Origin of the Name
 
@@ -33,7 +34,7 @@ Then it **preens**: straightening every feather until the plumage gleams.
 
 ## 2. Quickstart
 
-Install one of the two implementations:
+Install one of the three implementations:
 
 ```command
 $ gem install spreen-wiki
@@ -41,6 +42,10 @@ $ gem install spreen-wiki
 
 ```command
 $ pipx install spreen-wiki
+```
+
+```command
+$ npm install --global spreen-wiki
 ```
 
 Clone your repository's wiki, declare an owner (or category) on the first line of each page, and run the organiser:
@@ -176,4 +181,5 @@ Edit it on [./home_template/](https://github.com/hayat01sh1da/spreen-wiki/blob/m
 - Common environment: WSL (Ubuntu 25.10)
 - [Ruby implementation](./RubyGem/README.md) — gem sources under [./RubyGem/](./RubyGem/)
 - [Python implementation](./PyPI/README.md) — package sources under [./PyPI/](./PyPI/)
+- [Node.js implementation](./npm/README.md) — package sources under [./npm/](./npm/)
 - Release notes live in [CHANGELOG.md](./CHANGELOG.md)

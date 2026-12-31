@@ -4,6 +4,7 @@
 |--------------------------------------------------------------------|------------------------------------------------------------------------|
 | [`spreen-wiki` on RubyGems](https://rubygems.org/gems/spreen-wiki) | Latest release only (currently 0.1.x); older versions are not patched. |
 | [`spreen-wiki` on PyPI](https://pypi.org/project/spreen-wiki/)     | Latest release only (currently 0.1.x); older versions are not patched. |
+| [`spreen-wiki` on npm](https://www.npmjs.com/package/spreen-wiki)  | Latest release only (currently 1.0.x); older versions are not patched. |
 | Repository automation (`.github/workflows`, wiki cron jobs)        | Latest content on `master` only.                                       |
 | Historical wiki exports / generated artifacts                      | Snapshots; not retroactively secured.                                  |
 
@@ -17,12 +18,13 @@
 | Bundler                  | 4.0.16                              | Resolves and installs the gems declared in `RubyGem/Gemfile`; `Gemfile.lock` is committed.                                                                                            |
 | Python toolchain         | CPython 3.15.3 (`.python-version`)  | Package sources in `PyPI/src/`; the published library supports Python >= 3.10 (`requires-python`).                                                                                    |
 | Python dependencies      | `PyYAML >= 6.0` (runtime)           | Declared in `PyPI/pyproject.toml`; development/CI dependencies are pinned in `PyPI/requirements.lock`.                                                                                |
+| npm package              | Node.js v26.15.1 (`.node-version`)  | Runs on Node.js 22.18 or later; depends on the `yaml` package only.                                                                                                                   |
 | GitHub Actions workflows | Runs on GitHub-hosted Ubuntu images | CI, daily dependency updates, wiki cron jobs (Slack notifications, wiki mutation), and release workflows; keep action versions pinned and `GITHUB_TOKEN` permissions least-privilege. |
 
 ## Release & Supply-chain Security
 
-- Releases are tag-driven (`ruby-vX.Y.Z` / `python-vX.Y.Z`) and publish through **Trusted Publishing (OIDC)** — `rubygems/release-gem@v1` and `pypa/gh-action-pypi-publish` exchange short-lived tokens per run; no registry API keys are stored in the repository or its secrets.
-- The PyPI publisher is bound to the `pypi` GitHub deployment environment; the RubyGems publisher is bound to the `release--rubygem.yml` workflow filename.
+- Releases are tag-driven (`ruby-vX.Y.Z` / `python-vX.Y.Z` / `npm-vX.Y.Z`) and publish through **Trusted Publishing (OIDC)** — `rubygems/release-gem@v1`, `pypa/gh-action-pypi-publish` and `npm publish` exchange short-lived tokens per run; no registry API keys are stored in the repository or its secrets.
+- The PyPI and npm publishers are bound to the `pypi` and `npm` GitHub deployment environments; the RubyGems publisher is bound to the `release--rubygem.yml` workflow filename.
 - CodeQL code scanning runs on the repository, including workflow-permission checks.
 - Dependencies are refreshed by the daily dependency-update workflows; security-relevant bumps land through the normal PR flow.
 

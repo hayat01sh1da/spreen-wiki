@@ -1,0 +1,53 @@
+name: Release - npm
+
+on:
+  push:
+    tags:
+      - npm-v*
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-nodejs
+      - name: Compare the tag with the version in package.json
+        working-directory: ./npm
+        run: test "$GITHUB_REF_NAME" = "npm-v$(node -p 'require("./package.json").version')"
+      - name: Build the package
+        working-directory: ./npm
+        run: pnpm pack --pack-destination "$RUNNER_TEMP/package"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: ${{ runner.temp }}/package/
+  publish:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    needs: build
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/spreen-wiki
+    permissions:
+      id-token: write # OIDC for npm trusted publishing
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26' # trusted publishing needs npm 11.5.1 or later
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@v4
+        with:
+          name: package
+          path: package/
+      - name: Publish unless the version is on npm already
+        run: |
+          version=${GITHUB_REF_NAME#npm-v}
+          if [ "$(npm view "spreen-wiki@$version" version 2> /dev/null)" = "$version" ]; then
+            echo "::notice::spreen-wiki $version is on npm already."
+          else
+            npm publish ./package/*.tgz --access public
+          fi
