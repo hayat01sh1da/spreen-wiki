@@ -26,8 +26,8 @@ class UnknownWikiListExporterForLLM(Application):
         return self._path_to_export
 
     def _target_namespace(self) -> str:
-        return self._config.llm_target_namespace(self._group_by,
-                                                 self._language)
+        return self._config.llm_target_namespace(group_by=self._group_by,
+                                                 language=self._language)
 
     def _unknown_wiki_list_for_llm(self) -> list[str]:
         if hasattr(self, '_cached_unknown'):

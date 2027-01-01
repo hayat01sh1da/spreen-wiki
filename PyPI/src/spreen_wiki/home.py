@@ -25,7 +25,8 @@ class Home(Application):
         return os.path.join(self._base_path, 'wikis-by-owner')
 
     def _path_to_home_template(self) -> str:
-        path = self._config.path_to_template(self._group_by, self._language)
+        path = self._config.path_to_template(
+            group_by=self._group_by, language=self._language)
         if not os.path.isfile(path):
             raise ValueError(
                 f'Missing Home template: `{path}`. '

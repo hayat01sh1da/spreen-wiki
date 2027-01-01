@@ -84,7 +84,7 @@ class Configuration:
     the ORGANISATION_NAME environment variable (organisation only), then
     the built-in defaults."""
 
-    def __init__(self, base_path: str, config_path: str | None = None,
+    def __init__(self, *, base_path: str, config_path: str | None = None,
                  organisation: str | None = None,
                  repository: str | None = None,
                  wiki_url: str | None = None,
@@ -117,23 +117,23 @@ class Configuration:
     def target_regexp(self, group_by: str) -> re.Pattern[str]:
         return re.compile(self._label_for(group_by).get('regexp', ''))
 
-    def no_declaration(self, group_by: str, language: str) -> str:
+    def no_declaration(self, *, group_by: str, language: str) -> str:
         value: str = self._language_labels(group_by, language).get(
             'no_declaration', '')
         return value
 
-    def unknown_namespaces(self, group_by: str,
+    def unknown_namespaces(self, *, group_by: str,
                            language: str) -> list[str]:
         value: list[str] = self._language_labels(group_by, language).get(
             'unknown_namespaces', [])
         return value
 
-    def llm_target_namespace(self, group_by: str, language: str) -> str:
+    def llm_target_namespace(self, *, group_by: str, language: str) -> str:
         value: str = self._language_labels(group_by, language).get(
             'llm_target_namespace', '')
         return value
 
-    def path_to_template(self, group_by: str, language: str) -> str:
+    def path_to_template(self, *, group_by: str, language: str) -> str:
         return os.path.join(self.template_dir, group_by.lower(),
                             f'{language.lower()}.md')
 

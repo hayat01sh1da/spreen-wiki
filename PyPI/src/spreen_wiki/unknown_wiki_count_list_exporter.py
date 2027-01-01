@@ -26,8 +26,8 @@ class UnknownWikiCountListExporter(Application):
         return counts, self._path_to_export
 
     def _namespace_list(self) -> list[str]:
-        return self._config.unknown_namespaces(self._group_by,
-                                               self._language)
+        return self._config.unknown_namespaces(group_by=self._group_by,
+                                               language=self._language)
 
     def _missing_count_list_by_namespace(self) -> list[str]:
         plain_keys = set(self._plain_wiki_maps().keys())
