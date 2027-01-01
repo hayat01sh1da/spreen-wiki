@@ -32,16 +32,17 @@ class ConfigurationTest < ApplicationTest
   def test_default_labels
     configuration = SpreenWiki::Configuration.new(base_path:)
 
-    assert_equal('Unowned', configuration.no_declaration('Owner', 'English'))
-    assert_equal('Category記載なし', configuration.no_declaration('Category', 'Japanese'))
-    assert_equal('Unknown Owner nor Necessity', configuration.llm_target_namespace('Owner', 'English'))
+    assert_equal('Unowned', configuration.no_declaration(group_by: 'Owner', language: 'English'))
+    assert_equal('Category記載なし', configuration.no_declaration(group_by: 'Category', language: 'Japanese'))
+    assert_equal('Unknown Owner nor Necessity',
+                 configuration.llm_target_namespace(group_by: 'Owner', language: 'English'))
   end
 
   def test_default_unknown_namespaces
     configuration = SpreenWiki::Configuration.new(base_path:)
 
     assert_equal(['Unknown Owner nor Necessity', 'Unowned but Necessary', 'Unowned'],
-                 configuration.unknown_namespaces('Owner', 'English'))
+                 configuration.unknown_namespaces(group_by: 'Owner', language: 'English'))
   end
 
   def test_default_excluded_dirs
@@ -85,8 +86,8 @@ class ConfigurationTest < ApplicationTest
   def test_default_template_dir_ships_with_the_library
     configuration = SpreenWiki::Configuration.new(base_path:)
 
-    assert_path_exists(configuration.path_to_template('Owner', 'English'))
-    assert_path_exists(configuration.path_to_template('Category', 'Japanese'))
+    assert_path_exists(configuration.path_to_template(group_by: 'Owner', language: 'English'))
+    assert_path_exists(configuration.path_to_template(group_by: 'Category', language: 'Japanese'))
   end
 
   def test_config_file_overrides_values
@@ -103,7 +104,7 @@ class ConfigurationTest < ApplicationTest
     configuration = SpreenWiki::Configuration.new(base_path:)
 
     assert_equal(%w[English Japanese French], configuration.languages('Owner'))
-    assert_equal('Sans propriétaire', configuration.no_declaration('Owner', 'French'))
+    assert_equal('Sans propriétaire', configuration.no_declaration(group_by: 'Owner', language: 'French'))
     assert_equal(%w[English Japanese], configuration.languages('Category'))
   end
 

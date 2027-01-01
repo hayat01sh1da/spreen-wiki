@@ -75,22 +75,22 @@ module SpreenWiki
     # @rbs group_by: String
     # @rbs language: String
     # @rbs return: String
-    def no_declaration: (String group_by, String language) -> String
+    def no_declaration: (group_by: String, language: String) -> String
 
     # @rbs group_by: String
     # @rbs language: String
     # @rbs return: Array[String]
-    def unknown_namespaces: (String group_by, String language) -> Array[String]
+    def unknown_namespaces: (group_by: String, language: String) -> Array[String]
 
     # @rbs group_by: String
     # @rbs language: String
     # @rbs return: String
-    def llm_target_namespace: (String group_by, String language) -> String
+    def llm_target_namespace: (group_by: String, language: String) -> String
 
     # @rbs group_by: String
     # @rbs language: String
     # @rbs return: String
-    def path_to_template: (String group_by, String language) -> String
+    def path_to_template: (group_by: String, language: String) -> String
 
     private
 

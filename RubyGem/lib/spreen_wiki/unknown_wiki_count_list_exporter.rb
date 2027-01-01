@@ -40,7 +40,7 @@ module SpreenWiki
 
     # @rbs return: Array[String]
     def namespace_list
-      config.unknown_namespaces(group_by, language)
+      config.unknown_namespaces(group_by:, language:)
     end
 
     # @rbs return: Array[String]

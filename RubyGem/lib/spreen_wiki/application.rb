@@ -102,7 +102,7 @@ module SpreenWiki
 
     # @rbs return: String
     def no_declaration
-      @no_declaration ||= config.no_declaration(group_by, language)
+      @no_declaration ||= config.no_declaration(group_by:, language:)
     end
 
     # @rbs return: Hash[String, Array[String]]

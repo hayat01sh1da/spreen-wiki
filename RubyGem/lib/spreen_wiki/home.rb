@@ -24,7 +24,7 @@ module SpreenWiki
 
     # @rbs return: String
     def path_to_home_template
-      path = config.path_to_template(group_by, language)
+      path = config.path_to_template(group_by:, language:)
       unless File.exist?(path)
         raise ArgumentError, "Missing Home template: `#{path}`. Ship one there or configure template_dir."
       end
