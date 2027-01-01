@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).  
 One repository hosts three packages, so releases are tagged per ecosystem (`ruby-vX.Y.Z` for the RubyGems gem, `python-vX.Y.Z` for the PyPI library, `npm-vX.Y.Z` for the npm package).
 
+## Unreleased
+
+### 1. Changed
+
+- **Breaking (library):** methods with more than one argument take all of them by name, so that a call says what each value is. The commands and their options are unchanged.
+  - RubyGems: `SpreenWiki::Configuration#no_declaration(group_by:, language:)`, and likewise `unknown_namespaces`, `llm_target_namespace` and `path_to_template`.
+  - PyPI: the same methods of `Configuration`, and the `run` methods, such as `Home.run(base_path='.', group_by='Owner')`, no longer accept positional arguments.
+  - npm: the same methods of `Configuration`, e.g. `noDeclaration({ groupBy, language })`, and `CLI.start({ argv, streams })`.
+
 ## 1.0.0 (RubyGem and PyPI) - 2026-12-31
 
 The first stable release of the RubyGems gem and the PyPI library, next to the npm package 1.0.0. Their code is the same as in 0.3.2 (RubyGem) and 0.2.3 (PyPI).
