@@ -20,7 +20,7 @@ export class Home extends Application<string | undefined> {
   }
 
   #introduction(): string {
-    const path = this.config.pathToTemplate(this.groupBy, this.language);
+    const path = this.config.pathToTemplate({ groupBy: this.groupBy, language: this.language });
     if (!existsSync(path)) {
       throw new SpreenWikiError(`Missing Home template: \`${path}\`. Ship one there or configure template_dir.`);
     }

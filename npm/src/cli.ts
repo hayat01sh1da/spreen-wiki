@@ -47,11 +47,13 @@ export class CLI {
   };
 
   /** Returns the exit status. */
-  static start(argv: readonly string[] = process.argv.slice(2), streams: Streams = process): number {
-    return new CLI(argv, streams).run();
+  static start({ argv = process.argv.slice(2), streams = process }: {
+    argv?: readonly string[]; streams?: Streams;
+  } = {}): number {
+    return new CLI({ argv, streams }).run();
   }
 
-  constructor(argv: readonly string[], streams: Streams = process) {
+  constructor({ argv, streams = process }: { argv: readonly string[]; streams?: Streams }) {
     this.#argv = argv;
     this.#streams = streams;
   }
@@ -76,8 +78,10 @@ export class CLI {
   #execute(command: string, argv: readonly string[]): number {
     try {
       let action = this.#commands[command];
-      const parser = this.#createParser(command).on('-h, --help', 'Print this help', () => {
-        action = () => { this.#streams.stdout.write(parser.toString()); };
+      const parser = this.#createParser(command).on({
+        flag: '-h, --help',
+        description: 'Print this help',
+        handler: () => { action = () => { this.#streams.stdout.write(parser.toString()); }; },
       });
       parser.parse(argv);
       action?.();
@@ -116,18 +120,28 @@ export class CLI {
   #createParser(command: string): OptionParser {
     const parser = new OptionParser(`Usage: wiki-organise ${command} [options]`);
     for (const [flag, [key, description]] of Object.entries(COMMON_OPTIONS)) {
-      parser.on(flag, description, (value) => { this.#options[key] = value; });
-    }
-    parser.on('--exclude DIR1,DIR2', 'Directories to skip while scanning', (value) => {
-      this.#options.excludedDirs = value.split(',');
-    });
-    if (command === 'update') {
-      return parser.on('--overflow', 'Split Home into per-namespace pages under wikis-by-owner/', () => {
-        this.#options.homeOverflow = true;
+      parser.on({
+        flag,
+        description,
+        handler: (value) => { this.#options[key] = value; },
       });
     }
-    return parser.on('--output FILENAME', 'Export filename (relative to --path unless absolute)', (value) => {
-      this.#options.output = value;
+    parser.on({
+      flag: '--exclude DIR1,DIR2',
+      description: 'Directories to skip while scanning',
+      handler: (value) => { this.#options.excludedDirs = value.split(','); },
+    });
+    if (command === 'update') {
+      return parser.on({
+        flag: '--overflow',
+        description: 'Split Home into per-namespace pages under wikis-by-owner/',
+        handler: () => { this.#options.homeOverflow = true; },
+      });
+    }
+    return parser.on({
+      flag: '--output FILENAME',
+      description: 'Export filename (relative to --path unless absolute)',
+      handler: (value) => { this.#options.output = value; },
     });
   }
 }

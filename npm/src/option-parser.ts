@@ -21,7 +21,9 @@ export class OptionParser {
   }
 
   /** Declares a flag such as `--mode MODE` or `-h, --help`. A flag with `values` accepts only those. */
-  on(flag: string, description: string, handler: Handler, values: readonly string[] = []): this {
+  on({ flag, description, handler, values = [] }: {
+    flag: string; description: string; handler: Handler; values?: readonly string[];
+  }): this {
     const [names = '', argument = ''] = flag.split(/ (?=[A-Z])/);
     this.#options.push({ names: names.split(', '), argument, values, description, handler });
     return this;

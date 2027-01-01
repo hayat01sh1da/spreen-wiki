@@ -55,9 +55,9 @@ export abstract class Application<Result = unknown> implements Command<Result> {
     this.language = language;
     this.homeOverflow = homeOverflow === 'true' || (homeOverflow === 'false' ? false : homeOverflow);
     this.config = config ?? new Configuration({ basePath, ...options });
-    this.pathToHome = below(basePath, 'Home.md');
-    this.pathToSidebar = below(basePath, '_Sidebar.md');
-    this.#pathsToWikis = glob(basePath, '*.md');
+    this.pathToHome = below({ directory: basePath, path: 'Home.md' });
+    this.pathToSidebar = below({ directory: basePath, path: '_Sidebar.md' });
+    this.#pathsToWikis = glob({ dirname: basePath, pattern: '*.md' });
   }
 
   abstract run(): Result;
@@ -96,7 +96,7 @@ export abstract class Application<Result = unknown> implements Command<Result> {
   }
 
   #group(): WikiMaps {
-    const noDeclaration = this.config.noDeclaration(this.groupBy, this.language);
+    const noDeclaration = this.config.noDeclaration({ groupBy: this.groupBy, language: this.language });
     const maps: WikiMaps = new Map();
     for (const path of this.#targetPaths()) {
       const namespace = this.#namespaceFor(path) ?? noDeclaration;
@@ -107,7 +107,8 @@ export abstract class Application<Result = unknown> implements Command<Result> {
   }
 
   #targetPaths(): string[] {
-    const excluded = this.config.excludedDirs.map((dir) => `${below(this.basePath, dir).replace(/\/$/, '')}/`);
+    const excluded = this.config.excludedDirs
+      .map((dir) => `${below({ directory: this.basePath, path: dir }).replace(/\/$/, '')}/`);
     return this.#pathsToWikis.filter((path) => (
       path !== this.pathToHome && path !== this.pathToSidebar && !excluded.some((dir) => path.startsWith(dir)) &&
         existsSync(path)
@@ -130,6 +131,6 @@ export function byBytes(one: string, other: string): number {
 }
 
 /** A path in a directory, spelled the way `glob` spells it: a leading `./` stays. */
-export function below(directory: string, path: string): string {
+export function below({ directory, path }: { directory: string; path: string }): string {
   return `${directory.replace(/\/$/, '')}/${path}`;
 }
