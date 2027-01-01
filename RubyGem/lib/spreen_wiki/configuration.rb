@@ -110,28 +110,28 @@ module SpreenWiki
     # @rbs group_by: String
     # @rbs language: String
     # @rbs return: String
-    def no_declaration(group_by, language)
+    def no_declaration(group_by:, language:)
       language_labels(group_by, language).fetch('no_declaration', '')
     end
 
     # @rbs group_by: String
     # @rbs language: String
     # @rbs return: Array[String]
-    def unknown_namespaces(group_by, language)
+    def unknown_namespaces(group_by:, language:)
       language_labels(group_by, language).fetch('unknown_namespaces', [])
     end
 
     # @rbs group_by: String
     # @rbs language: String
     # @rbs return: String
-    def llm_target_namespace(group_by, language)
+    def llm_target_namespace(group_by:, language:)
       language_labels(group_by, language).fetch('llm_target_namespace', '')
     end
 
     # @rbs group_by: String
     # @rbs language: String
     # @rbs return: String
-    def path_to_template(group_by, language)
+    def path_to_template(group_by:, language:)
       File.join(template_dir, group_by.downcase, "#{language.downcase}.md")
     end
 

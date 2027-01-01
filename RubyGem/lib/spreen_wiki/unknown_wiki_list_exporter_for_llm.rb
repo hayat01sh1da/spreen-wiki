@@ -40,7 +40,7 @@ module SpreenWiki
 
     # @rbs return: String
     def target_namespace
-      config.llm_target_namespace(group_by, language)
+      config.llm_target_namespace(group_by:, language:)
     end
 
     # @rbs return: Array[String]
