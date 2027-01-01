@@ -12,9 +12,9 @@ export interface ExporterOptions extends ApplicationOptions {
 export abstract class Exporter<Result> extends Application<Result> {
   protected readonly pathToExport: string;
 
-  constructor(defaultOutput: string, { output = defaultOutput, ...options }: ExporterOptions) {
+  constructor({ defaultOutput, output = defaultOutput, ...options }: ExporterOptions & { defaultOutput: string }) {
     super(options);
-    this.pathToExport = isAbsolute(output) ? output : below(this.basePath, output);
+    this.pathToExport = isAbsolute(output) ? output : below({ directory: this.basePath, path: output });
   }
 
   protected export(lines: readonly string[]): void {

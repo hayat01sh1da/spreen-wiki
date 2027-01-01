@@ -8,12 +8,12 @@ import type { ExporterOptions } from './exporter.ts';
  */
 export class UnknownWikiCountListExporter extends Exporter<[countListByNamespace: string[], pathToExport: string]> {
   constructor(options: ExporterOptions = {}) {
-    super('unknown_wiki_count_list_by_namespace.txt', options);
+    super({ defaultOutput: 'unknown_wiki_count_list_by_namespace.txt', ...options });
   }
 
   override run(): [string[], string] {
     const maps = this.plainWikiMaps;
-    const lines = this.config.unknownNamespaces(this.groupBy, this.language)
+    const lines = this.config.unknownNamespaces({ groupBy: this.groupBy, language: this.language })
       .map((namespace) => `${namespace}: ${maps.get(namespace)?.length ?? 0}`).sort(byBytes);
     this.export(lines);
     return [lines, this.pathToExport];

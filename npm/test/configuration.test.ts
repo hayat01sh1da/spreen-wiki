@@ -33,10 +33,12 @@ test('the default criteria and languages', () => {
 test('the default labels', () => {
   const configuration = configure();
 
-  assert.equal(configuration.noDeclaration('Owner', 'English'), 'Unowned');
-  assert.equal(configuration.noDeclaration('Category', 'Japanese'), 'Category記載なし');
-  assert.equal(configuration.llmTargetNamespace('Owner', 'English'), 'Unknown Owner nor Necessity');
-  assert.deepEqual(configuration.unknownNamespaces('Owner', 'English'), [
+  assert.equal(configuration.noDeclaration({ groupBy: 'Owner', language: 'English' }), 'Unowned');
+  assert.equal(configuration.noDeclaration({ groupBy: 'Category', language: 'Japanese' }), 'Category記載なし');
+  assert.equal(
+    configuration.llmTargetNamespace({ groupBy: 'Owner', language: 'English' }), 'Unknown Owner nor Necessity',
+  );
+  assert.deepEqual(configuration.unknownNamespaces({ groupBy: 'Owner', language: 'English' }), [
     'Unknown Owner nor Necessity', 'Unowned but Necessary', 'Unowned',
   ]);
 });
@@ -78,8 +80,8 @@ test('empty values are treated as absent', () => {
 });
 
 test('the default templates ship with the library', () => {
-  assert.ok(existsSync(configure().pathToTemplate('Owner', 'English')));
-  assert.ok(existsSync(configure().pathToTemplate('Category', 'Japanese')));
+  assert.ok(existsSync(configure().pathToTemplate({ groupBy: 'Owner', language: 'English' })));
+  assert.ok(existsSync(configure().pathToTemplate({ groupBy: 'Category', language: 'Japanese' })));
 });
 
 test('the config file overrides values', () => {
@@ -96,7 +98,7 @@ test('the config file extends the languages', () => {
   const configuration = configure();
 
   assert.deepEqual(configuration.languages('Owner'), ['English', 'Japanese', 'French']);
-  assert.equal(configuration.noDeclaration('Owner', 'French'), 'Sans propriétaire');
+  assert.equal(configuration.noDeclaration({ groupBy: 'Owner', language: 'French' }), 'Sans propriétaire');
   assert.deepEqual(configuration.languages('Category'), ['English', 'Japanese']);
 });
 

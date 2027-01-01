@@ -121,19 +121,19 @@ export class Configuration {
     return new RegExp(this.#labels[groupBy]?.regexp ?? '', 'g');
   }
 
-  noDeclaration(groupBy: string, language: string): string {
+  noDeclaration({ groupBy, language }: { groupBy: string; language: string }): string {
     return this.#languageLabels(groupBy, language).no_declaration ?? '';
   }
 
-  unknownNamespaces(groupBy: string, language: string): string[] {
+  unknownNamespaces({ groupBy, language }: { groupBy: string; language: string }): string[] {
     return this.#languageLabels(groupBy, language).unknown_namespaces ?? [];
   }
 
-  llmTargetNamespace(groupBy: string, language: string): string {
+  llmTargetNamespace({ groupBy, language }: { groupBy: string; language: string }): string {
     return this.#languageLabels(groupBy, language).llm_target_namespace ?? '';
   }
 
-  pathToTemplate(groupBy: string, language: string): string {
+  pathToTemplate({ groupBy, language }: { groupBy: string; language: string }): string {
     return join(this.templateDir, groupBy.toLowerCase(), `${language.toLowerCase()}.md`);
   }
 

@@ -6,7 +6,7 @@ import { type Dirent, lstatSync, readdirSync, statSync } from 'node:fs';
  * the search does not enter hidden directories or links. The directory itself is
  * taken literally.
  */
-export function glob(dirname: string, pattern: string): string[] {
+export function glob({ dirname, pattern }: { dirname: string; pattern: string }): string[] {
   const root = dirname.endsWith('/') ? dirname : `${dirname}/`;
   return search(root, braces(pattern).map((each) => ['**', ...each.split('/').filter(Boolean)]));
 }
