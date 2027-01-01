@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    spreen-wiki (1.0.0)
+    spreen-wiki (2.0.0)
 
 GEM
   remote: https://rubygems.org/
@@ -179,7 +179,7 @@ CHECKSUMS
   rubocop-performance (1.27.0) sha256=eeeb1374d062a368ee1c787b70eb0b0cc4b184cb1f8565f424760946146d61ce
   ruby-progressbar (1.13.0) sha256=80fc9c47a9b640d6834e0dc7b3c94c9df37f08cb072b7761e4a71e22cff29b33
   securerandom (0.4.1) sha256=cc5193d414a4341b6e225f0cb4446aceca8e50d5e1888743fac16987638ea0b1
-  spreen-wiki (1.0.0)
+  spreen-wiki (2.0.0)
   steep (2.2.1) sha256=ce17574ea51a9de626da4ba0070590d6fd85a340398abfc20bbe1b4647d57164
   strscan (3.2.1) sha256=4cc1ca69281dbf5d2c217ae3398757e6e9b85dc454dd123cbe06323d07d58895
   terminal-table (4.1.0) sha256=420b206116f1c8c68719814100ed760c57c61e12ae250f973a904b55f45c3266
