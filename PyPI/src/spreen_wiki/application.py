@@ -19,7 +19,7 @@ class Application:
     _cached_wiki_maps: dict[str, list[str]]
 
     @classmethod
-    def run(cls, base_path: str | None = None, group_by: str = 'Owner',
+    def run(cls, *, base_path: str | None = None, group_by: str = 'Owner',
             language: str = 'English',
             home_overflow: str | bool = 'false',
             **options: Any) -> Any:
@@ -30,7 +30,7 @@ class Application:
         instance.validate()
         return instance._run()
 
-    def __init__(self, base_path: str | None = None,
+    def __init__(self, *, base_path: str | None = None,
                  group_by: str = 'Owner', language: str = 'English',
                  home_overflow: str | bool = 'false',
                  config: Configuration | None = None,
@@ -88,7 +88,8 @@ class Application:
         return self._config.target_regexp(self._group_by)
 
     def _no_declaration(self) -> str:
-        return self._config.no_declaration(self._group_by, self._language)
+        return self._config.no_declaration(
+            group_by=self._group_by, language=self._language)
 
     def _wiki_maps_with_namespace(self) -> dict[str, list[str]]:
         if hasattr(self, '_cached_wiki_maps'):

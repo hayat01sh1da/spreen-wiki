@@ -41,17 +41,19 @@ def test_default_group_bys_and_languages(
 
 def test_default_labels(wiki_workspace: Callable[..., str]) -> None:
     configuration = Configuration(base_path=wiki_workspace())
-    assert configuration.no_declaration('Owner', 'English') == 'Unowned'
     assert configuration.no_declaration(
-        'Category', 'Japanese') == 'Category記載なし'
+        group_by='Owner', language='English') == 'Unowned'
+    assert configuration.no_declaration(
+        group_by='Category', language='Japanese') == 'Category記載なし'
     assert configuration.llm_target_namespace(
-        'Owner', 'English') == 'Unknown Owner nor Necessity'
+        group_by='Owner', language='English') == 'Unknown Owner nor Necessity'
 
 
 def test_default_unknown_namespaces(
         wiki_workspace: Callable[..., str]) -> None:
     configuration = Configuration(base_path=wiki_workspace())
-    assert configuration.unknown_namespaces('Owner', 'English') == [
+    assert configuration.unknown_namespaces(
+        group_by='Owner', language='English') == [
         'Unknown Owner nor Necessity',
         'Unowned but Necessary',
         'Unowned',
@@ -104,9 +106,10 @@ def test_default_template_dir_ships_with_the_package(
         wiki_workspace: Callable[..., str]) -> None:
     configuration = Configuration(base_path=wiki_workspace())
     assert os.path.isfile(
-        configuration.path_to_template('Owner', 'English'))
+        configuration.path_to_template(group_by='Owner', language='English'))
     assert os.path.isfile(
-        configuration.path_to_template('Category', 'Japanese'))
+        configuration.path_to_template(
+            group_by='Category', language='Japanese'))
 
 
 def test_config_file_overrides_values(
@@ -128,7 +131,7 @@ def test_config_file_extends_languages(
     assert configuration.languages('Owner') == [
         'English', 'Japanese', 'French']
     assert configuration.no_declaration(
-        'Owner', 'French') == 'Sans propriétaire'
+        group_by='Owner', language='French') == 'Sans propriétaire'
     assert configuration.languages('Category') == ['English', 'Japanese']
 
 
