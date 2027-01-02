@@ -59,6 +59,12 @@ All classes accept `basePath`, `groupBy`, `language` and `homeOverflow`, plus th
 $ pnpm test
 ```
 
+With the test coverage, which is also in `coverage/index.html` afterwards:
+
+```command
+$ pnpm coverage
+```
+
 ## 5. Static Code Analysis
 
 ```command

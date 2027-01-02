@@ -19,3 +19,4 @@ RubyGem/vendor/
 npm/*.tgz
 npm/dist/
 npm/node_modules/
+npm/coverage/

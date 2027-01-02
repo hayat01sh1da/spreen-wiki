@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import { UnknownWikiCountListExporter } from '../src/index.ts';
 import { PAGES, Wiki } from './helper.ts';
 import type { Pages } from './helper.ts';

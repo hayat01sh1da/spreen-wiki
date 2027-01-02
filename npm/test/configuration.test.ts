@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import { Configuration, SpreenWikiError } from '../src/index.ts';
 import type { ConfigurationOptions } from '../src/index.ts';
 import { Wiki } from './helper.ts';
