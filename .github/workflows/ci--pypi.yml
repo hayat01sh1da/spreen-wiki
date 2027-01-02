@@ -8,6 +8,7 @@ on:
     branches:
       - master
     paths:
+      - .github/actions/report-coverage/**
       - .github/actions/setup-python/action.yml
       - .github/workflows/ci--pypi.yml
       - .python-version
@@ -17,6 +18,7 @@ on:
       - PyPI/**/*.py
   pull_request:
     paths:
+      - .github/actions/report-coverage/**
       - .github/actions/setup-python/action.yml
       - .github/workflows/ci--pypi.yml
       - .python-version
@@ -42,6 +44,7 @@ jobs:
         with:
           filters: |
             python:
+            - .github/actions/report-coverage/**
             - .github/actions/setup-python/action.yml
             - .github/workflows/ci--pypi.yml
             - .python-version
@@ -67,6 +70,9 @@ jobs:
   unittest:
     timeout-minutes: 10
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     needs: change-detection
     if: needs.change-detection.outputs.python-changes == 'true'
     steps:
@@ -74,7 +80,14 @@ jobs:
       - uses: ./.github/actions/setup-python
       - name: pytest
         working-directory: ./PyPI
-        run: pytest
+        run: |
+          coverage run -m pytest
+          coverage report
+          coverage json
+      - uses: ./.github/actions/report-coverage
+        with:
+          title: PyPI
+          report: PyPI/coverage.json
   mypy:
     timeout-minutes: 10
     runs-on: ubuntu-latest
