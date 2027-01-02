@@ -72,6 +72,8 @@ Finished in 9.889896s, 17.0881 runs/s, 32.7607 assertions/s.
 174 runs, 323 assertions, 0 failures, 0 errors, 0 skips
 ```
 
+The test coverage is in `coverage/index.html` afterwards.
+
 ### 4-3. Static Code Analysis
 
 ```command

@@ -83,6 +83,8 @@ GEM
       rubocop-ast (>= 1.47.1, < 2.0)
     ruby-progressbar (1.13.0)
     securerandom (0.4.1)
+    simplecov (1.4.0)
+      prism (>= 1.5, < 3)
     steep (2.2.1)
       concurrent-ruby (>= 1.1.10)
       csv (>= 3.0.9)
@@ -128,6 +130,7 @@ DEPENDENCIES
   rubocop (~> 1.93.0)
   rubocop-minitest (~> 0.39.1)
   rubocop-performance (~> 1.27.0)
+  simplecov (~> 1.4.0)
   spreen-wiki!
   steep (~> 2.2.1)
 
@@ -179,6 +182,7 @@ CHECKSUMS
   rubocop-performance (1.27.0) sha256=eeeb1374d062a368ee1c787b70eb0b0cc4b184cb1f8565f424760946146d61ce
   ruby-progressbar (1.13.0) sha256=80fc9c47a9b640d6834e0dc7b3c94c9df37f08cb072b7761e4a71e22cff29b33
   securerandom (0.4.1) sha256=cc5193d414a4341b6e225f0cb4446aceca8e50d5e1888743fac16987638ea0b1
+  simplecov (1.4.0) sha256=117ba07643c5f3a26faa127ef622740c0f07c07c11c132d53fc9c26512376bf4
   spreen-wiki (2.0.0)
   steep (2.2.1) sha256=ce17574ea51a9de626da4ba0070590d6fd85a340398abfc20bbe1b4647d57164
   strscan (3.2.1) sha256=4cc1ca69281dbf5d2c217ae3398757e6e9b85dc454dd123cbe06323d07d58895

@@ -12,6 +12,7 @@ on:
     branches:
       - master
     paths:
+      - .github/actions/report-coverage/**
       - .github/actions/setup-ruby/action.yml
       - .github/workflows/ci--rubygem.yml
       - .ruby-version
@@ -22,10 +23,12 @@ on:
       - RubyGem/.rubocop_todo.yml
       - RubyGem/Gemfile
       - RubyGem/Gemfile.lock
+      - RubyGem/.simplecov
       - RubyGem/Rakefile
       - RubyGem/Steepfile
   pull_request:
     paths:
+      - .github/actions/report-coverage/**
       - .github/actions/setup-ruby/action.yml
       - .github/workflows/ci--rubygem.yml
       - .ruby-version
@@ -36,6 +39,7 @@ on:
       - RubyGem/.rubocop_todo.yml
       - RubyGem/Gemfile
       - RubyGem/Gemfile.lock
+      - RubyGem/.simplecov
       - RubyGem/Rakefile
       - RubyGem/Steepfile
 
@@ -58,6 +62,7 @@ jobs:
         with:
           filters: |
             minitest:
+              - .github/actions/report-coverage/**
               - .github/actions/setup-ruby/action.yml
               - .github/workflows/ci--rubygem.yml
               - .ruby-version
@@ -65,6 +70,7 @@ jobs:
               - RubyGem/*.gemspec
               - RubyGem/Gemfile
               - RubyGem/Gemfile.lock
+              - RubyGem/.simplecov
               - RubyGem/Rakefile
             rubocop:
               - .github/actions/setup-ruby/action.yml
@@ -76,6 +82,7 @@ jobs:
               - RubyGem/.rubocop_todo.yml
               - RubyGem/Gemfile
               - RubyGem/Gemfile.lock
+              - RubyGem/.simplecov
               - RubyGem/Rakefile
               - RubyGem/Steepfile
             steep:
@@ -91,16 +98,21 @@ jobs:
   minitest:
     timeout-minutes: 10
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     needs: change-detection
     if: needs.change-detection.outputs.minitest-changes == 'true'
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-ruby
-        with:
-          job-name: minitest
       - name: Minitest
         working-directory: ./RubyGem
-        run: rake
+        run: bundle exec rake
+      - uses: ./.github/actions/report-coverage
+        with:
+          title: RubyGem
+          report: RubyGem/coverage/coverage.json
   rubocop:
     timeout-minutes: 10
     runs-on: ubuntu-latest
@@ -109,8 +121,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-ruby
-        with:
-          job-name: rubocop
       - name: RuboCop
         working-directory: ./RubyGem
         run: bundle exec rubocop
@@ -122,8 +132,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-ruby
-        with:
-          job-name: steep
       - name: Steep
         working-directory: ./RubyGem
         run: |

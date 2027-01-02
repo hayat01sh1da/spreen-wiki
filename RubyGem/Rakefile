@@ -12,4 +12,5 @@ task default: :test
 desc 'Run all tests'
 Rake::TestTask.new do |task|
   task.pattern = File.join('.', '**', '*_test.rb')
+  task.ruby_opts = ['-rsimplecov/autostart']
 end
