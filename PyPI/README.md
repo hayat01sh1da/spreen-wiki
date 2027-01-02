@@ -78,6 +78,13 @@ test/test_unknown_wiki_list_exporter_for_llm.py ....                     [100%]
 ============================== 46 passed in 3.81s ==============================
 ```
 
+With the test coverage:
+
+```command
+$ coverage run -m pytest
+$ coverage report
+```
+
 ### 4-3. Static Code Analysis
 
 ```command

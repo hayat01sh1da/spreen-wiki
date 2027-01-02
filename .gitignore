@@ -8,6 +8,8 @@ PyPI/**/.mypy_cache/
 PyPI/build/
 PyPI/dist/
 PyPI/src/*.egg-info/
+PyPI/.coverage
+PyPI/coverage.json
 
 # Ruby
 RubyGem/*.gem
