@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import { Application, SpreenWikiError } from '../src/index.ts';
 import type { ApplicationOptions } from '../src/index.ts';
 import { Wiki } from './helper.ts';

@@ -2,7 +2,7 @@ import eslint from '@eslint/js';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist/'] },
+  { ignores: ['coverage/', 'dist/'] },
   eslint.configs.recommended,
   tseslint.configs.strictTypeChecked,
   tseslint.configs.stylisticTypeChecked,
@@ -12,11 +12,8 @@ export default tseslint.config(
       'max-len': ['error', { code: 120 }],
       quotes: ['error', 'single', { avoidEscape: true }],
       semi: ['error', 'always'],
-      // Numbers are safe in template literals, and node:test handles the promises of its own functions.
+      // Numbers are safe in template literals.
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
-      '@typescript-eslint/no-floating-promises': ['error', {
-        allowForKnownSafeCalls: [{ from: 'package', name: ['describe', 'it', 'test'], package: 'node:test' }],
-      }],
     },
   },
   {

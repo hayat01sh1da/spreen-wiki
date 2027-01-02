@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { describe, test } from 'node:test';
+import { describe, test } from 'vitest';
 import { Sidebar } from '../src/index.ts';
 import { fixture, PAGES, Wiki } from './helper.ts';
 

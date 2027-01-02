@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { describe, test } from 'node:test';
+import { describe, test } from 'vitest';
 import { Home } from '../src/index.ts';
 import { fixture, PAGES, Wiki } from './helper.ts';
 
