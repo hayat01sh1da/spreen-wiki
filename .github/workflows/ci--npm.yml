@@ -5,6 +5,7 @@ on:
     branches:
       - master
     paths: &paths
+      - .github/actions/report-coverage/**
       - .github/actions/setup-nodejs/action.yml
       - .github/workflows/ci--npm.yml
       - .node-version
@@ -33,6 +34,22 @@ jobs:
       - name: Test
         working-directory: ./npm
         run: pnpm test
+  coverage:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-nodejs
+      - name: Test Coverage
+        working-directory: ./npm
+        run: pnpm coverage
+      - uses: ./.github/actions/report-coverage
+        with:
+          title: npm
+          report: npm/coverage/coverage-summary.json
   eslint:
     timeout-minutes: 10
     runs-on: ubuntu-latest
