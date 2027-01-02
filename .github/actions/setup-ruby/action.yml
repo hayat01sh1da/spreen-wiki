@@ -1,9 +1,5 @@
 name: Setup Ruby Environment
 description: Setup Ruby with caching and dependency installation
-inputs:
-  job-name:
-    description: The name of the job that will use this action
-    required: true
 
 runs:
   using: composite
@@ -15,7 +11,6 @@ runs:
       with:
         bundler-cache: true
     - name: Bundle Install with Caching
-      if: ${{ inputs.job-name != 'minitest' }}
       shell: bash
       working-directory: ./RubyGem
       run: |
